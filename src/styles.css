@@ -12,6 +12,7 @@
   --muted: #9cb1a4;
   --gold: #d3ac69;
   --card-width: clamp(29px, 9.15vw, 112px);
+  --card-height: clamp(82px, 10.1vw, 122px);
 }
 
 * { box-sizing: border-box; }
@@ -119,8 +120,8 @@ h1 span { color: #d8cba7; }
 .red-suit { color: #df8378; }
 
 .tableau { display: grid; grid-template-columns: repeat(8, var(--card-width)); justify-content: space-between; margin-top: 31px; min-height: 294px; }
-.tableau-column { position: relative; min-height: 280px; }
-.tableau-column > .card { position: absolute; height: clamp(82px, 10.1vw, 122px); transition: transform .12s, box-shadow .12s; }
+.tableau-column { position: relative; height: max(280px, calc(var(--card-height) + var(--column-stack-height))); }
+.tableau-column > .card { position: absolute; height: var(--card-height); transition: transform .12s, box-shadow .12s; }
 .tableau-column > .card:hover { z-index: 20 !important; }
 .tableau-empty { position: relative; width: 100%; height: clamp(82px, 10.1vw, 122px); }
 .table-footer { min-height: 39px; display: flex; justify-content: space-between; align-items: end; gap: 14px; padding-top: 7px; border-top: 1px solid rgba(224, 235, 218, .12); }
@@ -152,8 +153,9 @@ h1 span { color: #d8cba7; }
   .slot-group { gap: clamp(4px, 1vw, 8px); }
   .slot-wrap { height: clamp(55px, 15vw, 88px); }
   .tableau { margin-top: 23px; min-height: 272px; }
-  .tableau-column { min-height: 260px; }
-  .tableau-column > .card { height: clamp(55px, 15vw, 88px); padding: 4px 4px; }
+  :root { --card-height: clamp(55px, 15vw, 88px); }
+  .tableau-column { height: max(260px, calc(var(--card-height) + var(--column-stack-height))); }
+  .tableau-column > .card { padding: 4px 4px; }
   .card-corner-top { top: 3px; right: 4px; left: 4px; font-size: clamp(10px, 3.4vw, 17px); }
   .corner-suit, .corner-rank { font-size: clamp(10px, 3.4vw, 17px); }
   .featured-rank { bottom: 9%; font-size: clamp(16px, 5.8vw, 26px); }

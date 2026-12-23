@@ -308,6 +308,7 @@ export default function App() {
             <div
               className="tableau-column"
               key={`column-${columnIndex}`}
+              style={{ "--column-stack-height": `${Math.max(0, column.length - 1) * 32}px` }}
               onDrop={(event) => dropOn({ type: "tableau", index: columnIndex }, event)}
               onDragOver={allowDrop}
             >
