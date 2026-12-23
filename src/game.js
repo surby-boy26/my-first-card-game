@@ -44,6 +44,15 @@ export function isValidSequence(cards) {
   });
 }
 
+export function nextFoundationRank(state, suit) {
+  const cards = state.foundations[suit].length;
+  return cards < 13 ? cards + 1 : null;
+}
+
+export function isNextHomeCard(state, card) {
+  return nextFoundationRank(state, card.suit) === card.rank;
+}
+
 function cardsFrom(state, source) {
   if (source.type === "cell") {
     const card = state.cells[source.index];

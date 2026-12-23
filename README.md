@@ -15,7 +15,7 @@ npm run dev
 
 ## Play
 
-Move cards in descending rank and alternating colors. Use the four free cells to temporarily hold cards, and build each suit from Ace to King in the foundations. Click a card and then its destination, drag cards between piles, or double-click a top card to send it home. Use **Undo** to take back a move or **New game** for a fresh deal.
+Move cards in descending rank and alternating colors. Use the four free cells to temporarily hold cards, and build each suit from Ace to King in the foundations. Click or tap a card and then its destination, drag cards between piles, or double-click/double-tap a card to send it home when legal. Press **Esc** to clear a selection, **⌘/Ctrl+Z** to undo, or **N** for a new deal.
 
 FreeCell allows a movable sequence to be larger when empty cells and columns are available; the game enforces that limit automatically.
 

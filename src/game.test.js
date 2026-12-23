@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { moveCards, newGame } from "./game.js";
+import { isNextHomeCard, moveCards, newGame, nextFoundationRank } from "./game.js";
 
 test("deals a complete deck across eight columns and four free cells", () => {
   const game = newGame();
@@ -51,4 +51,19 @@ test("limits moved sequences to available free-cell and empty-column capacity", 
     [{ id: "block-6", suit: "♠", rank: 3 }],
   ];
   assert.equal(moveCards(game, { type: "tableau", index: 0, cardIndex: 0 }, { type: "tableau", index: 1 }), null);
+});
+
+test("advances the highlighted foundation target from ace to two", () => {
+  const game = newGame();
+  const ace = { id: "hearts-1", suit: "♥", rank: 1 };
+  const two = { id: "hearts-2", suit: "♥", rank: 2 };
+  game.columns[0] = [ace];
+  game.columns[1] = [two];
+
+  assert.equal(isNextHomeCard(game, ace), true);
+  assert.equal(isNextHomeCard(game, two), false);
+
+  const next = moveCards(game, { type: "tableau", index: 0, cardIndex: 0 }, { type: "foundation", suit: "♥" });
+  assert.equal(nextFoundationRank(next, "♥"), 2);
+  assert.equal(isNextHomeCard(next, two), true);
 });
