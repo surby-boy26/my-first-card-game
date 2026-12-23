@@ -4,7 +4,7 @@ A browser-based FreeCell game built with React and Vite.
 
 ## Play online
 
-The app is published at [surby-boy26.github.io/my-first-card-game](https://surby-boy26.github.io/my-first-card-game/). The GitHub Actions workflow deploys updates whenever changes are pushed to `main`.
+The app is configured to publish at [surby-boy26.github.io/my-first-card-game](https://surby-boy26.github.io/my-first-card-game/). To enable the first deployment, open the repository's **Settings → Pages**, set the source to **GitHub Actions**, and rerun the **Deploy to GitHub Pages** workflow from the Actions tab. After that, updates deploy automatically whenever changes are pushed to `main`.
 
 ## Run locally
 
