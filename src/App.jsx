@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { moveCards, newGame, RED_SUITS, SUITS } from "./game.js";
 
 const initialStatus = "Build descending sequences in alternating colors.";
