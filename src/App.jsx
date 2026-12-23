@@ -281,18 +281,14 @@ export default function App() {
                   onDragOver={allowDrop}
                 >
                   {pile.length ? (
-                    <>
-                      <Card
-                        card={pile[pile.length - 1]}
-                        centerSuit={pile[pile.length - 1].rank === 1}
-                        onClick={() => handleDestination({ type: "foundation", suit })}
-                        onDragStart={(event) => event.preventDefault()}
-                        onDragEnd={() => {}}
-                      />
-                      <span className="foundation-next" aria-label={nextFoundationRank(game, suit) ? `Next home: ${rankLabel(nextFoundationRank(game, suit))}` : "Foundation complete"}>
-                        {rankLabel(nextFoundationRank(game, suit)) || "✓"}
-                      </span>
-                    </>
+                    <Card
+                      card={pile[pile.length - 1]}
+                      featured={pile[pile.length - 1].rank !== 1}
+                      centerSuit={pile[pile.length - 1].rank === 1}
+                      onClick={() => handleDestination({ type: "foundation", suit })}
+                      onDragStart={(event) => event.preventDefault()}
+                      onDragEnd={() => {}}
+                    />
                   ) : (
                     <EmptySlot label={`Foundation ${SUIT_NAMES[suit]}, needs ${rankLabel(nextFoundationRank(game, suit))}`} marker={rankLabel(nextFoundationRank(game, suit))} className={`foundation-empty ${RED_SUITS.has(suit) ? "red-suit" : ""}`} onClick={() => handleDestination({ type: "foundation", suit })} onDrop={(event) => dropOn({ type: "foundation", suit }, event)} onDragOver={allowDrop} />
                   )}

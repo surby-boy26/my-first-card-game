@@ -119,7 +119,7 @@ h1 span { color: #d8cba7; }
 .foundation-next { position: absolute; z-index: 3; top: 4px; right: 4px; display: grid; min-width: 20px; height: 20px; place-items: center; border-radius: 10px; background: rgba(211, 172, 105, .93); color: #17362a; font-family: "DM Mono", monospace; font-size: 10px; font-weight: 500; }
 .red-suit { color: #df8378; }
 
-.tableau { display: grid; grid-template-columns: repeat(8, var(--card-width)); justify-content: space-between; margin-top: 31px; min-height: 294px; }
+.tableau { display: grid; grid-template-columns: repeat(8, var(--card-width)); justify-content: space-between; margin-top: 31px; min-height: 294px; padding-bottom: 90px; }
 .tableau-column { position: relative; height: max(280px, calc(var(--card-height) + var(--column-stack-height))); }
 .tableau-column > .card { position: absolute; height: var(--card-height); transition: transform .12s, box-shadow .12s; }
 .tableau-column > .card:hover { z-index: 20 !important; }
@@ -152,7 +152,7 @@ h1 span { color: #d8cba7; }
   .top-row { gap: 8px; }
   .slot-group { gap: clamp(4px, 1vw, 8px); }
   .slot-wrap { height: clamp(55px, 15vw, 88px); }
-  .tableau { margin-top: 23px; min-height: 272px; }
+  .tableau { margin-top: 23px; min-height: 272px; padding-bottom: 52px; }
   :root { --card-height: clamp(55px, 15vw, 88px); }
   .tableau-column { height: max(260px, calc(var(--card-height) + var(--column-stack-height))); }
   .tableau-column > .card { padding: 4px 4px; }
