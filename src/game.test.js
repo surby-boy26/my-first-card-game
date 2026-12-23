@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isNextHomeCard, moveCards, newGame, nextFoundationRank } from "./game.js";
+import { getValidRunStart, isNextHomeCard, moveCards, newGame, nextFoundationRank } from "./game.js";
 
 test("deals a complete deck across eight columns and four free cells", () => {
   const game = newGame();
@@ -66,4 +66,16 @@ test("advances the highlighted foundation target from ace to two", () => {
   const next = moveCards(game, { type: "tableau", index: 0, cardIndex: 0 }, { type: "foundation", suit: "♥" });
   assert.equal(nextFoundationRank(next, "♥"), 2);
   assert.equal(isNextHomeCard(next, two), true);
+});
+
+test("finds the complete valid alternating-color run at the bottom of a column", () => {
+  const column = [
+    { id: "red-8", suit: "♥", rank: 8 },
+    { id: "red-7", suit: "♦", rank: 7 },
+    { id: "black-6", suit: "♠", rank: 6 },
+    { id: "red-5", suit: "♦", rank: 5 },
+  ];
+
+  assert.equal(getValidRunStart(column), 1);
+  assert.equal(getValidRunStart([]), -1);
 });

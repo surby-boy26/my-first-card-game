@@ -44,6 +44,18 @@ export function isValidSequence(cards) {
   });
 }
 
+export function getValidRunStart(column) {
+  let start = column.length - 1;
+  while (start > 0) {
+    const previous = column[start - 1];
+    const current = column[start];
+    const alternatesColor = RED_SUITS.has(previous.suit) !== RED_SUITS.has(current.suit);
+    if (previous.rank !== current.rank + 1 || !alternatesColor) break;
+    start -= 1;
+  }
+  return start;
+}
+
 export function nextFoundationRank(state, suit) {
   const cards = state.foundations[suit].length;
   return cards < 13 ? cards + 1 : null;

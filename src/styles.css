@@ -106,6 +106,7 @@ h1 span { color: #d8cba7; }
 .card-corner-top { position: absolute; top: 5px; right: 7px; left: 7px; display: flex; align-items: flex-start; justify-content: space-between; font-family: "DM Sans", sans-serif; font-size: clamp(14px, 2vw, 24px); font-weight: 700; line-height: 1; }
 .corner-suit { font-size: clamp(15px, 2vw, 24px); line-height: 1; }
 .corner-rank { font-size: clamp(15px, 2vw, 24px); line-height: 1; }
+.foundation-ace-suit { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(30px, 4vw, 50px); opacity: .8; pointer-events: none; }
 .featured-rank { position: absolute; right: 0; bottom: 10%; left: 0; text-align: center; font-family: "DM Sans", sans-serif; font-size: clamp(28px, 5.2vw, 64px); font-weight: 700; line-height: 1; }
 .empty-slot { border: 1px solid rgba(224, 235, 218, .24); background: rgba(9, 44, 32, .16); color: rgba(220, 232, 214, .42); cursor: pointer; }
 .empty-slot > span { position: absolute; inset: 0; display: grid; place-items: center; font-family: Georgia, serif; font-size: 24px; }

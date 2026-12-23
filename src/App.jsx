@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { isNextHomeCard, moveCards, newGame, nextFoundationRank, RED_SUITS, SUITS } from "./game.js";
+import { getValidRunStart, isNextHomeCard, moveCards, newGame, nextFoundationRank, RED_SUITS, SUITS } from "./game.js";
 
 const initialStatus = "Gold outlines mark the next card each foundation needs.";
 const RANK_LABELS = ["", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
@@ -21,6 +21,7 @@ function Card({
   featured = false,
   buried = false,
   homeTarget = false,
+  centerSuit = false,
   onClick,
   onDragStart,
   onDragEnd,
@@ -43,6 +44,7 @@ function Card({
         <span className="corner-suit">{card.suit}</span>
         <span className="corner-rank">{rankLabel(card.rank)}</span>
       </span>
+      {centerSuit && <span className="foundation-ace-suit" aria-hidden="true">{card.suit}</span>}
       {featured && <span className="featured-rank" aria-hidden="true">{rankLabel(card.rank)}</span>}
     </button>
   );
@@ -282,6 +284,7 @@ export default function App() {
                     <>
                       <Card
                         card={pile[pile.length - 1]}
+                        centerSuit={pile[pile.length - 1].rank === 1}
                         onClick={() => handleDestination({ type: "foundation", suit })}
                         onDragStart={(event) => event.preventDefault()}
                         onDragEnd={() => {}}
@@ -311,38 +314,39 @@ export default function App() {
               {column.length === 0 ? (
                 <EmptySlot label={`Empty tableau column ${columnIndex + 1}`} className="tableau-empty" onClick={() => handleDestination({ type: "tableau", index: columnIndex })} onDrop={(event) => dropOn({ type: "tableau", index: columnIndex }, event)} onDragOver={allowDrop} />
               ) : (
-                column.map((card, cardIndex) => {
-                  const source = { type: "tableau", index: columnIndex, cardIndex };
-                  const selectable = column.slice(cardIndex).every((item, index, cards) =>
-                    index === 0 || (cards[index - 1].rank === item.rank + 1 && RED_SUITS.has(cards[index - 1].suit) !== RED_SUITS.has(item.suit)),
-                  );
-                  return (
-                    <Card
-                      key={card.id}
-                      card={card}
-                      selected={selected?.type === "tableau" && selected.index === columnIndex && selected.cardIndex === cardIndex}
-                      featured={cardIndex === column.length - 1}
-                      buried={cardIndex !== column.length - 1}
-                      homeTarget={isNextHomeCard(game, card)}
-                      onClick={() => selectable && handleCardClick(source)}
-                      onDragStart={(event) => {
-                        if (!selectable) {
-                          event.preventDefault();
-                          return;
-                        }
-                        dragSource.current = source;
-                        setDragging(true);
-                        event.dataTransfer.effectAllowed = "move";
-                        event.dataTransfer.setData("text/plain", card.id);
-                      }}
-                      onDragEnd={() => {
-                        setDragging(false);
-                        dragSource.current = null;
-                      }}
-                      style={{ top: `${cardIndex * 32}px`, zIndex: cardIndex + 1 }}
-                    />
-                  );
-                })
+                (() => {
+                  const runStart = getValidRunStart(column);
+                  return column.map((card, cardIndex) => {
+                    const source = { type: "tableau", index: columnIndex, cardIndex };
+                    const selectable = cardIndex >= runStart;
+                    return (
+                      <Card
+                        key={card.id}
+                        card={card}
+                        selected={selected?.type === "tableau" && selected.index === columnIndex && selected.cardIndex === cardIndex}
+                        featured={selectable}
+                        buried={!selectable}
+                        homeTarget={isNextHomeCard(game, card)}
+                        onClick={() => selectable && handleCardClick(source)}
+                        onDragStart={(event) => {
+                          if (!selectable) {
+                            event.preventDefault();
+                            return;
+                          }
+                          dragSource.current = source;
+                          setDragging(true);
+                          event.dataTransfer.effectAllowed = "move";
+                          event.dataTransfer.setData("text/plain", card.id);
+                        }}
+                        onDragEnd={() => {
+                          setDragging(false);
+                          dragSource.current = null;
+                        }}
+                        style={{ top: `${cardIndex * 32}px`, zIndex: cardIndex + 1 }}
+                      />
+                    );
+                  });
+                })()
               )}
             </div>
           ))}
