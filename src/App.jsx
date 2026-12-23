@@ -39,9 +39,9 @@ function Card({
       onDragEnd={onDragEnd}
       style={style}
     >
-      <span className="card-corner">
-        <span>{rankLabel(card.rank)}</span>
+      <span className="card-corner-top">
         <span className="corner-suit">{card.suit}</span>
+        <span className="corner-rank">{rankLabel(card.rank)}</span>
       </span>
       {featured && <span className="featured-rank" aria-hidden="true">{rankLabel(card.rank)}</span>}
     </button>

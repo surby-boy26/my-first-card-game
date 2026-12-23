@@ -85,8 +85,8 @@ h1 span { color: #d8cba7; }
 }
 .card {
   padding: 7px 8px;
-  border: 1px solid #dedbd2;
-  background: linear-gradient(145deg, #fffefa, #f3f0e8);
+  border: 1px solid #e8e8e8;
+  background: #fff;
   color: #19241f;
   text-align: left;
   cursor: grab;
@@ -96,16 +96,17 @@ h1 span { color: #d8cba7; }
   transition: transform .12s, box-shadow .12s;
 }
 .card:active { cursor: grabbing; }
-.card.red { color: #b84d45; }
-.card.black { color: #263a32; }
+.card.red { color: #bf6d5b; }
+.card.black { color: #6b80cc; }
 .card.selected { transform: translateY(-7px); box-shadow: 0 0 0 2px #e6c27f, 0 6px 12px rgba(0,0,0,.24); }
-.card.buried { background: linear-gradient(145deg, #d6d7d1, #c8cbc4); }
-.card.buried .card-corner { opacity: .7; }
-.card.home-target { border-color: var(--gold); outline: 2px solid rgba(211, 172, 105, .78); outline-offset: -4px; background: linear-gradient(145deg, #fffefa, #f3f0e8); }
-.card.home-target .card-corner { opacity: 1; }
-.featured-rank { position: absolute; right: 0; bottom: 13%; left: 0; text-align: center; font-family: Georgia, serif; font-size: clamp(19px, 3.2vw, 42px); font-weight: 700; line-height: 1; }
-.card-corner { position: absolute; top: 5px; left: 7px; display: flex; align-items: center; flex-direction: column; font-family: Georgia, serif; font-size: clamp(13px, 1.4vw, 17px); font-weight: 700; line-height: .9; }
-.corner-suit { margin-top: 2px; font-family: Arial, sans-serif; font-size: clamp(10px, 1.05vw, 13px); }
+.card.buried { background: #b5b6ba; }
+.card.buried .card-corner-top { opacity: .72; }
+.card.home-target { border-color: var(--gold); outline: 2px solid rgba(211, 172, 105, .78); outline-offset: -4px; background: #fff; }
+.card.home-target .card-corner-top { opacity: 1; }
+.card-corner-top { position: absolute; top: 5px; right: 7px; left: 7px; display: flex; align-items: flex-start; justify-content: space-between; font-family: "DM Sans", sans-serif; font-size: clamp(14px, 2vw, 24px); font-weight: 700; line-height: 1; }
+.corner-suit { font-size: clamp(15px, 2vw, 24px); line-height: 1; }
+.corner-rank { font-size: clamp(15px, 2vw, 24px); line-height: 1; }
+.featured-rank { position: absolute; right: 0; bottom: 10%; left: 0; text-align: center; font-family: "DM Sans", sans-serif; font-size: clamp(28px, 5.2vw, 64px); font-weight: 700; line-height: 1; }
 .empty-slot { border: 1px solid rgba(224, 235, 218, .24); background: rgba(9, 44, 32, .16); color: rgba(220, 232, 214, .42); cursor: pointer; }
 .empty-slot > span { position: absolute; inset: 0; display: grid; place-items: center; font-family: Georgia, serif; font-size: 24px; }
 .empty-slot:hover { border-color: rgba(235, 211, 159, .68); background: rgba(9, 44, 32, .3); }
@@ -152,9 +153,9 @@ h1 span { color: #d8cba7; }
   .tableau { margin-top: 23px; min-height: 272px; }
   .tableau-column { min-height: 260px; }
   .tableau-column > .card { height: clamp(55px, 15vw, 88px); padding: 4px 4px; }
-  .card-corner { top: 3px; left: 4px; font-size: 11px; }
-  .corner-suit { font-size: 9px; }
-  .featured-rank { bottom: 9%; font-size: clamp(13px, 5vw, 25px); }
+  .card-corner-top { top: 3px; right: 4px; left: 4px; font-size: clamp(10px, 3.4vw, 17px); }
+  .corner-suit, .corner-rank { font-size: clamp(10px, 3.4vw, 17px); }
+  .featured-rank { bottom: 9%; font-size: clamp(16px, 5.8vw, 26px); }
   .tableau-column > .card { --stack-step: 27px; }
   .table-footer { align-items: start; flex-direction: column; padding-top: 11px; }
   .table-actions { align-self: flex-end; }
