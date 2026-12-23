@@ -43,12 +43,7 @@ function Card({
         <span>{rankLabel(card.rank)}</span>
         <span className="corner-suit">{card.suit}</span>
       </span>
-      <span className="card-center" aria-hidden="true">{card.suit}</span>
       {featured && <span className="featured-rank" aria-hidden="true">{rankLabel(card.rank)}</span>}
-      <span className="card-corner card-corner-bottom" aria-hidden="true">
-        <span>{rankLabel(card.rank)}</span>
-        <span className="corner-suit">{card.suit}</span>
-      </span>
     </button>
   );
 }
